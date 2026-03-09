@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love!</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Pacifico&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffccdd 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Pink paper background */
+        .paper-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ffebf3"/><path d="M0,20 Q50,10 100,20 L100,80 Q50,90 0,80 Z" fill="%23ffd6e6" opacity="0.3"/><path d="M20,0 Q10,50 20,100 L80,100 Q90,50 80,0 Z" fill="%23ffcce6" opacity="0.2"/></svg>');
+            opacity: 0.7;
+        }
+
+        /* Love stick figures */
+        .stick-figure {
+            position: absolute;
+            font-size: 40px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Marquee styles */
+        .marquee-top, .marquee-bottom {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            border: 2px dashed #ff69b4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .marquee-top {
+            top: 10px;
+            left: 0;
+            width: 100%;
+        }
+
+        .marquee-bottom {
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+            font-size: 20px;
+            color: #d63384;
+            font-weight: 600;
+            white-space: nowrap;
+            padding-right: 100px;
+        }
+
+        .marquee-content span {
+            margin-right: 60px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Page 1 - Countdown */
+        .page-1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .birthday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #ffcdd2;
+            position: relative;
+            padding: 25px 40px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(194, 24, 91, 0.2);
+            border: 6px solid #f8bbd9;
+            backdrop-filter: blur(10px);
+        }
+
+        .birthday-title:hover {
+            transform: scale(1.05);
+            text-shadow: 5px 5px 0 #ffcdd2, 0 0 25px #ff4081;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 40px rgba(194, 24, 91, 0.3);
+        }
+
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 70px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(194, 24, 91, 0.25);
+            border: 10px solid #f8bbd9;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .countdown-container::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background: linear-gradient(45deg, #ff4081, #ff80ab, #ff4081);
+            z-index: -1;
+            border-radius: 40px;
+            animation: borderGlow 4s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.3; }
+        }
+
+        .countdown-title {
+            font-size: 2.2rem;
+            color: #880e4f;
+            margin-bottom: 40px;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 2px 2px 0 #ffcdd2;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #d81b60;
+            background: linear-gradient(145deg, #ffffff, #fff0f7);
+            width: 140px;
+            height: 140px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.3),
+                        inset 0 -5px 15px rgba(216, 27, 96, 0.1),
+                        inset 0 5px 15px rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-number:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(216, 27, 96, 0.4);
+        }
+
+        .countdown-number::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #ff4081, #ff80ab, #ff4081);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        .countdown-label {
+            font-size: 1.3rem;
+            color: #880e4f;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+            text-shadow: 1px 1px 0 #ffcdd2;
+        }
+
+        /* Popup notification */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: linear-gradient(145deg, #ffffff, #fff0f7);
+            padding: 60px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border: 12px solid #f8bbd9;
+            position: relative;
+            animation: popupAppear 0.7s ease-out;
+        }
+
+        @keyframes popupAppear {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .popup-title {
+            font-size: 3rem;
+            color: #c2185b;
+            margin-bottom: 25px;
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 3px 3px 0 #ffcdd2;
+        }
+
+        .popup-text {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .tap-button {
+            background: linear-gradient(45deg, #ff4081, #ff80ab);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.4);
+            font-family: 'Dancing Script', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tap-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 64, 129, 0.6);
+            background: linear-gradient(45deg, #ff80ab, #ff4081);
+        }
+
+        .tap-button:active {
+            transform: translateY(-4px);
+        }
+
+        /* Page 2 - Surprise */
+        .page-2 {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffccdd 100%);
+        }
+
+        /* Star sparkle blast */
+        .star-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 1s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Cake section */
+        .cake-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .cake-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.05);
+        }
+
+        .cake {
+            width: 350px;
+            height: auto;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.3));
+            border-radius: 20px;
+        }
+
+        .cut-line {
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, transparent, #ff4081, #ff80ab, #ff4081, transparent);
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            opacity: 0;
+            z-index: 5;
+            border-radius: 4px;
+        }
+
+        .cut-animation {
+            animation: cutCake 1s forwards;
+        }
+
+        @keyframes cutCake {
+            0% { width: 0%; opacity: 1; }
+            100% { width: 100%; opacity: 1; }
+        }
+
+        .cake-cut {
+            animation: cakeSplit 1.2s 1s forwards;
+        }
+
+        @keyframes cakeSplit {
+            0% { transform: translateX(0) rotate(0); }
+            100% { transform: translateX(-180px) rotate(-12deg); }
+        }
+
+        .cake-cut-2 {
+            animation: cakeSplit2 1.2s 1s forwards;
+        }
+
+        @keyframes cakeSplit2 {
+            0% { transform: translateX(0) rotate(0); }
+            100% { transform: translateX(180px) rotate(12deg); }
+        }
+
+        /* Scroll gallery */
+        .gallery-section {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .gallery-slide {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 20px;
+        }
+
+        .photo-frame {
+            width: 85%;
+            max-width: 550px;
+            height: 75vh;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            transition: all 0.5s ease;
+            border: 20px solid white;
+            background: white;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Photo caption (removed numbers) */
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .photo-frame:hover .photo-caption {
+            opacity: 1;
+        }
+
+        /* Final collage with quote */
+        .final-collage-section {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffccdd 100%);
+            text-align: center;
+        }
+
+        .final-collage-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #c2185b;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ffcdd2;
+        }
+
+        .relationship-quote {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #880e4f;
+            margin-bottom: 50px;
+            padding: 0 20px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0 #ffcdd2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-photo-collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 280px);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 50px;
+        }
+
+        .final-collage-photo {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .final-collage-photo:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .final-collage-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #c2185b;
+            margin-top: 40px;
+            text-shadow: 2px 2px 0 #ffcdd2;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            display: inline-block;
+            border: 5px solid #f8bbd9;
+        }
+
+        /* Heart decorations */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 28px;
+            opacity: 0.6;
+            z-index: -1;
+            animation: floatHeart 20s infinite linear;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .final-photo-collage {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 250px);
+                max-width: 800px;
+            }
+            
+            .relationship-quote {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 3.2rem;
+                padding: 20px 30px;
+            }
+            
+            .countdown-number {
+                width: 100px;
+                height: 100px;
+                font-size: 3.8rem;
+            }
+            
+            .countdown {
+                gap: 20px;
+            }
+            
+            .countdown-container {
+                padding: 40px 30px;
+            }
+            
+            .final-photo-collage {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 220px);
+                max-width: 500px;
+            }
+            
+            .relationship-quote {
+                font-size: 2rem;
+            }
+            
+            .marquee-content {
+                font-size: 18px;
+            }
+            
+            .stick-figure {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-title {
+                font-size: 2.5rem;
+                padding: 15px 20px;
+            }
+            
+            .countdown-container {
+                padding: 30px 20px;
+                border-width: 6px;
+            }
+            
+            .countdown-number {
+                width: 80px;
+                height: 80px;
+                font-size: 3rem;
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+            }
+            
+            .photo-frame {
+                width: 95%;
+                height: 65vh;
+                border-width: 15px;
+            }
+            
+            .relationship-quote {
+                font-size: 1.8rem;
+            }
+            
+            .final-collage-title {
+                font-size: 3rem;
+            }
+            
+            .love-message {
+                font-size: 2.2rem;
+            }
+            
+            .marquee-content {
+                font-size: 16px;
+                animation: marquee 15s linear infinite;
+            }
+            
+            .stick-figure {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pink paper background -->
+    <div class="paper-bg"></div>
+    
+    <!-- Love stick figures -->
+    <div class="stick-figures-container"></div>
+    
+    <!-- Marquee love quotes -->
+    <div class="marquee-top">
+        <div class="marquee-content">
+            <span>❤️ Every moment with you feels safe ❤️</span>
+            <span>🏠 Some people feel like home 🏠</span>
+            <span>✨ You make ordinary days beautiful ✨</span>
+            <span>😊 Counting down to your smile 😊</span>
+            <span>🎂 Happy Birthday My Love! 🎂</span>
+        </div>
+    </div>
+    
+    <div class="marquee-bottom">
+        <div class="marquee-content">
+            <span>💝 I love you more than words can express 💝</span>
+            <span>🌟 You are my everything 🌟</span>
+            <span>🎁 Wishing you the happiest birthday 🎁</span>
+            <span>🌈 May all your dreams come true 🌈</span>
+            <span>💕 You light up my world 💕</span>
+        </div>
+    </div>
+    
+    <!-- Page 1: Countdown -->
+    <div class="page-1" id="page1">
+        <h1 class="birthday-title">Happy Birthday Mera Baccha! 🎉💖</h1>
+        
+        <div class="countdown-container">
+            <h2 class="countdown-title">Counting Down to Your Special Day! ⏰</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Heart decorations -->
+        <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+        <div class="heart" style="top: 20%; right: 10%;">💖</div>
+        <div class="heart" style="bottom: 30%; left: 15%;">💕</div>
+        <div class="heart" style="bottom: 15%; right: 20%;">💗</div>
+        <div class="heart" style="top: 40%; left: 8%;">💓</div>
+        <div class="heart" style="top: 60%; right: 12%;">💞</div>
+    </div>
+    
+    <!-- Popup notification -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-content">
+            <h2 class="popup-title">Surprise Time! 🎁✨</h2>
+            <p class="popup-text">The countdown is over! Your special surprise is ready. Tap the button below to reveal your birthday surprise!</p>
+            <button class="tap-button" id="openSurprise">🎀 Tap to Open the Surprise! 🎀</button>
+        </div>
+    </div>
+    
+    <!-- Page 2: Surprise -->
+    <div class="page-2" id="page2">
+        <!-- Star sparkle blast -->
+        <div class="star-container" id="starContainer"></div>
+        
+        <!-- Cake section -->
+        <div class="cake-section" id="cakeSection">
+            <div class="cake-container" id="cakeContainer">
+                <div class="cut-line" id="cutLine"></div>
+                <img src="images/cake.jpg" alt="Beautiful Birthday Cake" class="cake" id="cake">
+            </div>
+            <p style="margin-top: 40px; font-size: 1.8rem; color: #c2185b; font-weight: 600; text-align: center; background: rgba(255,255,255,0.8); padding: 15px 25px; border-radius: 20px; border: 3px solid #f8bbd9;">🎂 Tap the cake to cut it and reveal your surprise! 🎂</p>
+        </div>
+        
+        <!-- Gallery section -->
+        <div class="gallery-section" id="gallerySection">
+            <div class="gallery-container" id="galleryContainer">
+                <!-- Photos will be added here by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Final collage with quote section -->
+        <div class="final-collage-section" id="finalCollageSection">
+            <h2 class="final-collage-title">Our Beautiful Journey Together 💖</h2>
+            
+            <div class="relationship-quote">
+                "In your smile, I see something more beautiful than the stars. Every moment with you is a memory I'll treasure forever. Happy Birthday to the one who makes my world complete. 💫"
+            </div>
+            
+            <div class="final-photo-collage" id="finalPhotoCollage">
+                <!-- Final collage photos will be added here -->
+            </div>
+            
+            <div class="love-message">
+                Forever Yours, With All My Love 💝
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer - SET YOUR DATE HERE
+        // Format: new Date(year, monthIndex, day, hours, minutes, seconds)
+        // For testing: Set to 10 seconds from now
+        const targetDate = new Date(2026,0,18,0,0,0); // January 1, 2026
+        targetDate.setSeconds(targetDate.getSeconds() + 10); // 10 seconds from now
+        
+        // For actual birthday, use something like:
+        // const targetDate = new Date(2026, 0, 15, 0, 0, 0); // January 15, 2026
+        
+        // Flag to track if popup has been shown
+        let popupShown = false;
+        
+        function updateCountdown() {
+            const now = new Date();
+            const timeDifference = targetDate - now;
+            
+            // Show the popup when countdown reaches 0 or less
+            if (timeDifference <= 0 && !popupShown) {
+                // Countdown finished
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                // Show popup
+                document.getElementById('popup').style.display = 'flex';
+                popupShown = true;
+                
+                // Add a little bounce effect to the popup
+                const popupContent = document.querySelector('.popup-content');
+                popupContent.style.animation = 'popupAppear 0.7s ease-out';
+                
+                return;
+            }
+            
+            // If popup already shown, stop the countdown updates
+            if (popupShown) {
+                return;
+            }
+            
+            const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+            
+            // Update display
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Initialize countdown immediately
+        updateCountdown();
+        
+        // Update countdown every second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+        // Create love stick figures
+        function createStickFigures() {
+            const container = document.querySelector('.stick-figures-container');
+            const figures = ['👫', '💑', '👩‍❤️‍👨', '💏', '🥰', '😍', '💘', '💕'];
+            
+            for (let i = 0; i < 12; i++) {
+                const figure = document.createElement('div');
+                figure.classList.add('stick-figure');
+                figure.textContent = figures[Math.floor(Math.random() * figures.length)];
+                
+                // Random position and animation delay
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 15 + Math.random() * 10;
+                
+                figure.style.left = `${left}%`;
+                figure.style.animationDelay = `${delay}s`;
+                figure.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(figure);
+            }
+        }
+        
+        // Create star sparkle effect
+        function createStars() {
+            const starContainer = document.getElementById('starContainer');
+            starContainer.innerHTML = '';
+            
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 12 + 3;
+                
+                // Random animation delay
+                const delay = Math.random() * 2;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starContainer.appendChild(star);
+            }
+        }
+        
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.querySelector('.page-1');
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = ['❤️', '💖', '💕', '💗', '💓', '💞', '💝'][Math.floor(Math.random() * 7)];
+                
+                // Random position
+                const x = Math.random() * 90 + 5;
+                const y = Math.random() * 90 + 5;
+                
+                // Random size
+                const size = Math.random() * 25 + 20;
+                
+                // Random animation
+                const delay = Math.random() * 5;
+                const duration = 20 + Math.random() * 10;
+                
+                heart.style.left = `${x}%`;
+                heart.style.top = `${y}%`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Add floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-25px) rotate(10deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Local photos for the gallery - Using your images from "images" folder
+        const photoUrls = [
+            "images/img1.jpg",
+            "images/img2.jpg", 
+            "images/img3.jpg",
+            "images/img4.jpg",
+            "images/img5.jpg",
+            "images/img6.jpg"
+        ];
+        
+        // Photo captions (romantic messages for each photo)
+        const photoCaptions = [
+            "The day our story began 💖",
+            "Every smile with you is magical ✨",
+            "My favorite place is next to you 🏠",
+            "You make every moment special 🌟",
+            "My heart belongs to you forever 💝",
+            "Together is my favorite place to be 💕"
+        ];
+        
+        // Create gallery slides (without numbers)
+        function createGallery() {
+            const galleryContainer = document.getElementById('galleryContainer');
+            galleryContainer.innerHTML = '';
+            
+            photoUrls.forEach((url, index) => {
+                const slide = document.createElement('div');
+                slide.classList.add('gallery-slide');
+                
+                const frame = document.createElement('div');
+                frame.classList.add('photo-frame');
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `Our Memory ${index + 1}`;
+                // Add error handling for missing images
+                img.onerror = function() {
+                    console.log(`Image not found: ${url}`);
+                    // Create a colored placeholder with message
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="%23ffebf3"/><text x="50%" y="50%" font-family="Arial" font-size="24" fill="%23c2185b" text-anchor="middle">Memory ' + (index + 1) + '</text></svg>';
+                };
+                
+                // Add caption instead of number
+                const caption = document.createElement('div');
+                caption.classList.add('photo-caption');
+                caption.textContent = photoCaptions[index] || `Memory ${index + 1}`;
+                
+                frame.appendChild(img);
+                frame.appendChild(caption);
+                slide.appendChild(frame);
+                galleryContainer.appendChild(slide);
+            });
+        }
+        
+        // Create final photo collage
+        function createFinalCollage() {
+            const collageContainer = document.getElementById('finalPhotoCollage');
+            collageContainer.innerHTML = '';
+            
+            // Use the same photos for the final collage
+            photoUrls.forEach((url, index) => {
+                const photoDiv = document.createElement('div');
+                photoDiv.classList.add('final-collage-photo');
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `Our Memory ${index + 1}`;
+                img.onerror = function() {
+                    console.log(`Image not found: ${url}`);
+                    // Create a colored placeholder with message
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23ffebf3"/><text x="50%" y="50%" font-family="Arial" font-size="20" fill="%23c2185b" text-anchor="middle">Memory ' + (index + 1) + '</text></svg>';
+                };
+                
+                photoDiv.appendChild(img);
+                collageContainer.appendChild(photoDiv);
+            });
+        }
+        
+        // Event Listeners
+        document.getElementById('openSurprise').addEventListener('click', function() {
+            // Hide popup and page 1
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('page1').style.display = 'none';
+            
+            // Show page 2
+            document.getElementById('page2').style.display = 'block';
+            
+            // Create stars and gallery
+            createStars();
+            createGallery();
+            createFinalCollage();
+            
+            // Trigger star sparkle blast
+            setTimeout(() => {
+                document.getElementById('starContainer').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('starContainer').style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+        
+        // Cake cutting animation
+        let cakeCut = false;
+        document.getElementById('cakeContainer').addEventListener('click', function() {
+            if (cakeCut) return;
+            
+            cakeCut = true;
+            
+            // Show cut line animation
+            const cutLine = document.getElementById('cutLine');
+            cutLine.classList.add('cut-animation');
+            
+            // Split cake animation
+            const cake = document.getElementById('cake');
+            cake.classList.add('cake-cut');
+            
+            // Create second cake piece for split effect
+            const cake2 = cake.cloneNode(true);
+            cake2.classList.remove('cake-cut');
+            cake2.classList.add('cake-cut-2');
+            cake2.style.position = 'absolute';
+            cake2.style.top = '0';
+            cake2.style.left = '0';
+            document.getElementById('cakeContainer').appendChild(cake2);
+            
+            // After animation, show gallery
+            setTimeout(() => {
+                document.getElementById('cakeSection').style.display = 'none';
+                document.getElementById('gallerySection').style.display = 'block';
+                
+                // Scroll to the first photo
+                document.querySelector('.gallery-slide').scrollIntoView();
+            }, 2500);
+        });
+        
+        // Gallery scroll effect - show final collage after all photos
+        let currentSlide = 0;
+        const galleryContainer = document.getElementById('galleryContainer');
+        
+        galleryContainer.addEventListener('scroll', function() {
+            const scrollPosition = galleryContainer.scrollTop;
+            const slideHeight = window.innerHeight;
+            currentSlide = Math.round(scrollPosition / slideHeight);
+            
+            // If we've scrolled through all photos, show final collage
+            if (currentSlide >= photoUrls.length - 1 && scrollPosition > (slideHeight * (photoUrls.length - 1) + 100)) {
+                setTimeout(() => {
+                    document.getElementById('gallerySection').style.display = 'none';
+                    document.getElementById('finalCollageSection').style.display = 'block';
+                    
+                    // Add a little animation to the collage
+                    const collagePhotos = document.querySelectorAll('.final-collage-photo');
+                    collagePhotos.forEach((photo, index) => {
+                        photo.style.animationDelay = `${index * 0.1}s`;
+                        photo.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                        photo.style.opacity = '0';
+                    });
+                    
+                    // Add the fadeInUp animation
+                    const animationStyle = document.createElement('style');
+                    animationStyle.textContent = `
+                        @keyframes fadeInUp {
+                            0% { opacity: 0; transform: translateY(30px); }
+                            100% { opacity: 1; transform: translateY(0); }
+                        }
+                    `;
+                    document.head.appendChild(animationStyle);
+                }, 800);
+            }
+        });
+        
+        // Initialize everything
+        createStickFigures();
+        createHearts();
+        
+        // FOR TESTING: Uncomment this line to show popup immediately when page loads
+        // document.getElementById('popup').style.display = 'flex';
+    </script>
+</body>
+</html>
